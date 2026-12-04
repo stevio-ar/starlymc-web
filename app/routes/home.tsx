@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import type { Route } from "./+types/home";
 import "./home.css";
 
@@ -15,6 +15,7 @@ export function meta({}: Route.MetaArgs) {
 
 const SERVER_IP = "play.starlymc.net";
 const STORE_URL = "https://buy.starlymc.net";
+const DISCORD_URL = "https://discord.starlymc.net";
 const LOGO = "/starlymc-logo.webp";
 
 const modes = [
@@ -78,6 +79,31 @@ export default function Home() {
 
     const mode = modes[activeMode];
 
+    function navigateSection(event: MouseEvent<HTMLAnchorElement>) {
+        setMenuOpen(false);
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const hash = event.currentTarget.hash;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        event.preventDefault();
+        const header = document.querySelector(".starly-header");
+        const start = window.scrollY;
+        const end = Math.max(0, target.getBoundingClientRect().top + start - (header?.getBoundingClientRect().height ?? 0));
+        window.history.replaceState(null, "", hash);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.scrollTo({ top: end, behavior: "instant" });
+            return;
+        }
+        const began = performance.now();
+        function frame(now: number) {
+            const progress = Math.min((now - began) / 350, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            window.scrollTo({ top: start + (end - start) * eased, behavior: "instant" });
+            if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
     async function copyIP() {
         try {
             await navigator.clipboard.writeText(SERVER_IP);
@@ -93,7 +119,7 @@ export default function Home() {
 
             <header className="starly-header">
                 <div className="starly-nav container">
-                    <a href="#inicio" className="nav-brand">
+                    <a href="#inicio" className="nav-brand" onClick={navigateSection}>
                         <img src={LOGO} alt="StarlyMC" />
                     </a>
 
@@ -107,21 +133,23 @@ export default function Home() {
                     </button>
 
                     <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-                        <a href="#inicio" onClick={() => setMenuOpen(false)}>
+                        <a href="#inicio" onClick={navigateSection}>
                             Inicio
                         </a>
-                        <a href="#modalidades" onClick={() => setMenuOpen(false)}>
+                        <a href="#modalidades" onClick={navigateSection}>
                             Modalidades
                         </a>
-                        <a href="#como-entrar" onClick={() => setMenuOpen(false)}>
+                        <a href="#como-entrar" onClick={navigateSection}>
                             Cómo entrar
                         </a>
-                        <a href="#comunidad" onClick={() => setMenuOpen(false)}>
+                        <a href="#comunidad" onClick={navigateSection}>
                             Comunidad
                         </a>
-                        <a href={STORE_URL} className="game-button gold small">
-                            Tienda
-                        </a>
+                        <div className="nav-actions">
+                            <a href="#como-entrar" onClick={navigateSection} className="game-button blue small nav-play">Jugar</a>
+                            <a href={STORE_URL} className="game-button gold small">Tienda</a>
+                            <a href={DISCORD_URL} className="game-button purple small discord-button">Discord</a>
+                        </div>
                     </nav>
                 </div>
             </header>
@@ -184,17 +212,11 @@ export default function Home() {
                         </div>
 
                         <button
-                            className="server-address"
+                            className={`server-address ip-card ${copied ? "is-copied" : ""}`}
+                            aria-label={copied ? "IP copiada" : "Copiar " + SERVER_IP}
                             onClick={copyIP}
                         >
-                            <span className="server-indicator" />
-                            <span className="server-info">
-                                <small>Dirección del servidor</small>
-                                <strong>{SERVER_IP}</strong>
-                            </span>
-                            <span className="copy-label">
-                                {copied ? "✓ Copiado" : "Copiar IP"}
-                            </span>
+                            <span>{SERVER_IP}</span>
                         </button>
 
                     </div>
@@ -210,7 +232,7 @@ export default function Home() {
 
                         <div className="section-heading">
                             <span className="eyebrow">ELIGE TU AVENTURA</span>
-                            <h2>Nuestras modalidades</h2>
+                            <h2 className="modes-title"><img className="modes-mascot" src="/starlymc-mascota-foto1.webp" alt="" />Nuestras modalidades</h2>
                             <p>
                                 Descubre diferentes formas de disfrutar Minecraft.
                             </p>
@@ -250,12 +272,6 @@ export default function Home() {
                                         `url("${mode.image}")`,
                                 }}
                             >
-                                <span className="mode-art-icon">
-                                    {mode.icon}
-                                </span>
-                                <div className="mode-art-name">
-                                    {mode.name}
-                                </div>
                             </div>
 
                             <div className="mode-details">
@@ -299,31 +315,22 @@ export default function Home() {
                             </p>
                         </div>
 
-                        <div className="join-address">
-                            <div>
-                                <span>Minecraft Java Edition</span>
-                                <strong>{SERVER_IP}</strong>
-                            </div>
-
-                            <button
-                                className="game-button blue"
-                                onClick={copyIP}
-                            >
-                                {copied ? "¡Copiado!" : "Copiar IP"}
-                            </button>
-                        </div>
+                        <button className={`join-address ip-card ${copied ? "is-copied" : ""}`} onClick={copyIP} aria-label={copied ? "IP copiada" : "Copiar " + SERVER_IP}>
+                            <span>{SERVER_IP}</span>
+                        </button>
 
                         <div className="join-steps">
                             {steps.map((step) => (
                                 <article
                                     key={step.number}
-                                    className="step-card"
+                                    className={`step-card ${step.number === "02" ? "step-card-mascot" : ""}`}
                                 >
                                     <span className="step-number">
                                         {step.number}
                                     </span>
                                     <h3>{step.title}</h3>
                                     <p>{step.description}</p>
+                                    {step.number === "02" && <img className="join-mascot" src="/starlymc-mascota-foto1.webp" alt="" />}
                                 </article>
                             ))}
                         </div>
@@ -387,20 +394,18 @@ export default function Home() {
                         <div className="community-grid">
 
                             <article className="community-card discord-card">
-                                <span className="community-icon">☏</span>
+                                <svg className="community-icon discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.249.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.014.043.031.056a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.075.075 0 0 0-.041-.104 13.1 13.1 0 0 1-1.872-.892.075.075 0 0 1-.008-.125c.126-.094.252-.192.372-.291a.072.072 0 0 1 .075-.01c3.928 1.793 8.18 1.793 12.061 0a.072.072 0 0 1 .076.009c.12.099.246.198.373.292a.075.075 0 0 1-.006.125 12.3 12.3 0 0 1-1.873.891.075.075 0 0 0-.04.105c.36.698.772 1.363 1.225 1.993a.075.075 0 0 0 .084.028 19.84 19.84 0 0 0 6.003-3.03.075.075 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.06.06 0 0 0-.028-.027ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z" /></svg>
                                 <h3>Discord</h3>
                                 <p>
                                     Conoce a otros jugadores, descubre
                                     novedades y comparte tus aventuras
                                     con nuestra comunidad.
                                 </p>
-                                <span className="coming-label">
-                                    Enlace disponible próximamente
-                                </span>
+                                <a href={DISCORD_URL} className="game-button purple discord-button">Discord</a>
                             </article>
 
                             <article className="community-card store-card">
-                                <span className="community-icon">★</span>
+                                <svg className="community-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
                                 <h3>Tienda oficial</h3>
                                 <p>
                                     Descubre nuestros rangos y productos
@@ -420,7 +425,7 @@ export default function Home() {
 
                 <section className="final-section">
                     <div className="container">
-                        <span className="final-star">✦</span>
+                        <img className="final-mascot" src="/starlymc-mascota-foto1.webp" alt="Mascota de StarlyMC" />
                         <h2>Tu historia empieza aquí</h2>
                         <p>¿Estás preparado para tu próxima aventura?</p>
                         <button
@@ -442,9 +447,6 @@ export default function Home() {
                         <div className="footer-brand">
                             <img src={LOGO} alt="StarlyMC" />
                             <p>Un universo de posibilidades.</p>
-                            <button onClick={copyIP} className="footer-ip">
-                                {copied ? "¡Copiado!" : SERVER_IP}
-                            </button>
                         </div>
 
                         <div className="footer-column">
