@@ -151,7 +151,7 @@ export default function Home() {
                     <div className="hero-content container">
 
                         <div className="hero-eyebrow">
-                            ✦ &nbsp; BIENVENIDO A STARLYMC &nbsp; ✦
+                            ✦ &nbsp; NETWORK DE MINECRAFT JAVA &nbsp; ✦
                         </div>
 
                         <img
@@ -160,11 +160,11 @@ export default function Home() {
                             alt="StarlyMC"
                         />
 
-                        <h1>Tu próxima aventura</h1>
+                        <h1>¡UNETE A LA COMUNIDAD!</h1>
 
                         <p>
                             Un universo de posibilidades.
-                            Una comunidad. Tu nueva historia.
+                            Una historia. Tu nueva aventura.
                         </p>
 
                         <div className="hero-actions">
