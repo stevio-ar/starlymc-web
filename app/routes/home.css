@@ -41,7 +41,7 @@
 }
 
 .nav-brand img {
-    width: 145px;
+    width: 120px;
     height: 65px;
     object-fit: contain;
 }
@@ -87,7 +87,7 @@
     background-color: var(--starly-background);
     background-image:
         linear-gradient(180deg, #080c1c55 0%, #080c1c44 40%, #080c1cbb 78%, #101832 100%),
-        url("/images/background.webp");
+        url("/background.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
