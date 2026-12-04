@@ -22,7 +22,7 @@ const modes = [
         name: "Survival",
         icon: "⚔️",
         theme: "survival",
-        image: "/images/survival.webp",
+        image: "/starlymc-survival1263-foto1.webp",
         subtitle: "Construye tu propia historia",
         description:
             "Explora un mundo lleno de posibilidades, construye tu hogar, consigue recursos y disfruta de una experiencia Survival junto a nuestra comunidad.",
@@ -37,7 +37,7 @@ const modes = [
         name: "SkyBlock",
         icon: "🏝️",
         theme: "skyblock",
-        image: "/images/skyblock.webp",
+        image: "/starlymc-skyblock1-foto1.webp",
         subtitle: "Una isla. Infinitas posibilidades.",
         description:
             "Comienza tu aventura en una pequeña isla suspendida en el vacío. Consigue recursos, amplía tu territorio y convierte tu isla en un auténtico imperio.",
