@@ -1173,3 +1173,39 @@ img {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* AJUSTES DE TIPOGRAFÍA MINECRAFTER */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-minecraft,
+.game-button,
+.mode-tab,
+.mode-art-name {
+    font-family: var(--starly-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    font-kerning: normal;
+    font-synthesis: none;
+}
+
+h1,
+h2 {
+    line-height: 1.35;
+}
+
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.4;
+}
+
+.game-button {
+    letter-spacing: 0.035em;
+}
