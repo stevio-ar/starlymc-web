@@ -19,13 +19,13 @@ const LOGO = "/starlymc-logo.webp";
 
 const modes = [
     {
-        name: "Survival",
+        name: "Survival Custom",
         icon: "⚔️",
-        theme: "survival",
+        theme: "survival Custom",
         image: "/starlymc-survival1263-foto1.webp",
         subtitle: "Construye tu propia historia",
         description:
-            "Explora un mundo lleno de posibilidades, construye tu hogar, consigue recursos y disfruta de una experiencia Survival junto a nuestra comunidad.",
+            "Explora un mundo lleno de posibilidades, construye tu propia historia en una modalidad personalizada y con aventuras increíbles.",
         features: [
             "Exploración",
             "Economía",
@@ -190,8 +190,8 @@ export default function Home() {
                         <h1>¡ÚNETE A LA COMUNIDAD!</h1>
 
                         <p>
-                            Un universo de posibilidades.
-                            Una historia. Tu nueva aventura.
+                            Descubre la network que revolucionará
+                            tu manera de jugar a Minecraft. Tu nueva aventura.
                         </p>
 
                         <div className="hero-actions">
@@ -277,7 +277,7 @@ export default function Home() {
                             </span>
                             <h2>Cómo entrar</h2>
                             <p>
-                                Conéctate a StarlyMC en tres sencillos pasos.
+                                Conéctate a StarlyMC y empieza a jugar con estos sencillos pasos...
                             </p>
                         </div>
 
@@ -398,7 +398,7 @@ export default function Home() {
                             </span>
                             <h2>Nuestra comunidad</h2>
                             <p>
-                                Tu aventura continúa más allá del servidor.
+                                Explora más allá del servidor.
                             </p>
                         </div>
 
@@ -410,9 +410,9 @@ export default function Home() {
                                 </svg>
                                 <h3>Discord</h3>
                                 <p>
-                                    Conoce a otros jugadores, descubre
-                                    novedades y comparte tus aventuras
-                                    con nuestra comunidad.
+                                    Conoce a otros jugadores, entérate el
+                                    primero de las novedades y comparte tus
+                                    aventuras con nuestra comunidad.
                                 </p>
                                 <a
                                     href={DISCORD_URL}
@@ -431,8 +431,9 @@ export default function Home() {
                                 </svg>
                                 <h3>Tienda oficial</h3>
                                 <p>
-                                    Descubre nuestros rangos y productos
-                                    y apoya el desarrollo de StarlyMC.
+                                    Descubre nuestros rangos y productos y
+                                    cómpranos algo para apoyar la mejora constante
+                                    de StarlyMC.
                                 </p>
                                 <a
                                     href={STORE_URL}
