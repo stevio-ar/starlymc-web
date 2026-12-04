@@ -329,15 +329,7 @@ button.mode-tab:hover {
     background-color: #282650;
 }
 
-.mode-art::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        #080c1c22 20%,
-        #080c1c99 100%
-    );
-}
+
 
 .mode-art-icon {
     position: relative;
@@ -907,4 +899,244 @@ button.mode-tab:hover {
 .join-section .eyebrow {
     color: #e0e7ff;
     text-shadow: 0 2px 6px #080c1c;
+}
+
+.join-mascot {
+    position: absolute;
+    width: 270px;
+    max-width: none;
+    height: auto;
+    left: calc(50% - 135px);
+    bottom: -132px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 18px #fbbf2433);
+    animation: starly-float 5s ease-in-out infinite;
+}
+
+.final-mascot {
+    display: block;
+    width: min(190px, 65%);
+    height: auto;
+    margin: -20px auto -5px;
+    filter: drop-shadow(0 8px 18px #fbbf2444);
+    animation: starly-float 5s ease-in-out infinite;
+}
+
+.server-address,
+.join-address {
+    background: linear-gradient(135deg, #101832f5, #29204bf5);
+    border: 2px solid #a78bfa88;
+    box-shadow: 0 6px 0 #080c1c, 0 0 24px #7c3aed33;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.server-address:hover,
+.join-address:hover {
+    transform: translateY(-3px);
+    border-color: #c4b5fd;
+    box-shadow: 0 9px 0 #080c1c, 0 0 28px #7c3aed66;
+}
+
+.copy-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #a78bfa55;
+    border-radius: 8px;
+    background: #7c3aed33;
+    white-space: nowrap;
+}
+
+.server-address.is-copied,
+.join-address.is-copied {
+    border-color: #6ee7b7;
+}
+
+.server-address.is-copied .copy-label {
+    color: #6ee7b7;
+}
+
+
+
+@media (max-width: 550px) {
+    .copy-label {
+        gap: 4px;
+        padding: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modes-mascot,
+    .join-mascot,
+    .final-mascot {
+        animation: none;
+    }
+}
+
+.modes-title {
+    position: relative;
+    display: inline-block;
+}
+
+.modes-mascot {
+    position: absolute;
+    width: 180px;
+    max-width: none;
+    height: auto;
+    right: calc(100% - 35px);
+    top: -54px;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px #fbbf2433);
+    animation: starly-float 5s ease-in-out infinite;
+}
+
+.step-card-mascot {
+    position: relative;
+    overflow: visible;
+}
+
+.join-steps {
+    padding-bottom: 105px;
+}
+
+@media (max-width: 850px) {
+    .modes-title {
+        margin-left: 65px;
+    }
+
+    .modes-mascot {
+        width: 120px;
+        right: calc(100% - 25px);
+        top: -32px;
+    }
+
+    .step-card-mascot {
+        margin-bottom: 95px;
+    }
+
+    .join-mascot {
+        width: 220px;
+        left: calc(50% - 110px);
+        bottom: -108px;
+    }
+
+    .join-steps {
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    .modes-title {
+        margin-left: 42px;
+    }
+
+    .modes-mascot {
+        width: 90px;
+        right: calc(100% - 20px);
+        top: -23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modes-mascot {
+        animation: none;
+    }
+}
+
+.nav-links {
+    gap: clamp(12px, 1.6vw, 24px);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-actions .game-button {
+    min-width: 100px;
+    padding-inline: 14px;
+    white-space: nowrap;
+}
+
+.game-button.nav-play {
+    background: linear-gradient(135deg, #2563eb, #4338ca);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #1e3a8a;
+}
+
+.game-button.discord-button {
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #4c1d95;
+}
+
+.server-address.ip-card,
+.join-address.ip-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(460px, 100%);
+    min-height: 84px;
+    padding: 20px 24px;
+    cursor: pointer;
+    color: #ffffff;
+    font-family: var(--starly-heading);
+    font-size: clamp(17px, 3.4vw, 26px);
+    font-weight: 400;
+    font-synthesis: none;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.join-address.ip-card span {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.ip-card.is-copied {
+    color: #6ee7b7;
+}
+
+.server-address.ip-card.is-copied,
+.join-address.ip-card.is-copied {
+    color: #6ee7b7;
+}
+
+.ip-card:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+.community-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.discord-icon {
+    color: #a78bfa;
+}
+
+@media (min-width: 851px) and (max-width: 1050px) {
+    .starly-nav { gap: 12px; }
+    .nav-links { gap: 12px; }
+    .nav-actions { gap: 6px; }
+    .nav-actions .game-button { min-width: 0; padding-inline: 10px; }
+    .nav-brand img { width: 90px; }
+}
+
+@media (max-width: 850px) {
+    .nav-actions { flex-wrap: wrap; }
+    .nav-actions .game-button { flex: 1 1 100px; }
+}
+
+@media (max-width: 550px) {
+    .server-address.ip-card,
+    .join-address.ip-card { min-height: 74px; padding: 16px 12px; }
 }
