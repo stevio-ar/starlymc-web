@@ -187,7 +187,7 @@ export default function Home() {
                             alt="StarlyMC"
                         />
 
-                        <h1>¡UNETE A LA COMUNIDAD!</h1>
+                        <h1>¡ÚNETE A LA COMUNIDAD!</h1>
 
                         <p>
                             Un universo de posibilidades.
@@ -320,7 +320,6 @@ export default function Home() {
                         <div className="section-heading">
                             <span className="eyebrow">ELIGE TU AVENTURA</span>
                             <h2 className="modes-title">
-                                <img className="modes-mascot" src="/starlymc-mascota-foto1.webp" alt="" />
                                 Nuestras modalidades
                             </h2>
                             <p>
