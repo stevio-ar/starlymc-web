@@ -492,7 +492,7 @@ export default function Home() {
                             <a href={STORE_URL} target="_blank" rel="noopener noreferrer">
                                 Tienda oficial
                             </a>
-                            <a href="https://starlymc.net/directrices" target="_blank" rel="noopener noreferrer">
+                            <a href="https://www.starlymc.net/directrices" target="_blank" rel="noopener noreferrer">
                                 Directrices
                             </a>
                         </div>
