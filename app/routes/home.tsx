@@ -5,7 +5,7 @@ import "./home.css";
 
 export function meta({}: Route.MetaArgs) {
     return [
-        { title: "StarlyMC | Tu próxima aventura" },
+        { title: "StarlyMC | Network de Minecraft Java" },
         {
             name: "description",
             content: "Descubre StarlyMC, una comunidad de Minecraft donde comienza tu próxima aventura.",
