@@ -1,19 +1,9 @@
-
-/* =========================================
-   STARLYMC — HOME
-   Estilos específicos de la página de inicio
-========================================= */
-
 .starly-home {
     width: 100%;
     overflow: hidden;
     background: var(--starly-background);
     color: var(--starly-text);
 }
-
-/* =========================================
-   BARRA DE NAVEGACIÓN
-========================================= */
 
 .starly-header {
     position: fixed;
@@ -70,10 +60,6 @@
     color: #ffffff;
     font-size: 27px;
 }
-
-/* =========================================
-   PORTADA PRINCIPAL
-========================================= */
 
 .starly-hero {
     position: relative;
@@ -139,8 +125,6 @@
     margin-top: 30px;
 }
 
-/* ESTRELLAS */
-
 .hero-stars {
     position: absolute;
     inset: 0;
@@ -164,8 +148,6 @@
     );
     animation: starly-twinkle 4s ease-in-out infinite;
 }
-
-/* PLANETAS */
 
 .hero-planet {
     position: absolute;
@@ -193,8 +175,6 @@
     box-shadow: inset -25px -20px 0 #594597;
     opacity: 0.5;
 }
-
-/* DIRECCIÓN DEL SERVIDOR */
 
 .server-address {
     display: flex;
@@ -254,10 +234,6 @@
     color: #ffffff;
     opacity: 0.7;
 }
-
-/* =========================================
-   NUESTRAS MODALIDADES
-========================================= */
 
 .modes-section {
     padding: 85px 0 95px;
@@ -323,8 +299,6 @@ button.mode-tab:hover {
     font-size: 15px;
 }
 
-/* PRESENTACIÓN DE LA MODALIDAD */
-
 .mode-showcase {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -360,7 +334,7 @@ button.mode-tab:hover {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        transparent 20%,
+        #080c1c22 20%,
         #080c1c99 100%
     );
 }
@@ -413,13 +387,13 @@ button.mode-tab:hover {
     margin-right: 4px;
 }
 
-/* =========================================
-   CÓMO ENTRAR AL SERVIDOR
-========================================= */
-
 .join-section {
     padding: 90px 0;
-    background: var(--starly-surface-blue);
+    background-color: #101832;
+    background-image: linear-gradient(180deg, #101832bb, #080c1c77 45%, #101832bb), url("/starlymc-hub1-foto1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: var(--starly-heading-color);
 }
 
@@ -496,10 +470,6 @@ button.mode-tab:hover {
     font-size: 14px;
 }
 
-/* =========================================
-   SOBRE STARLYMC
-========================================= */
-
 .about-section {
     padding: 90px 0;
     background: var(--starly-surface);
@@ -574,10 +544,6 @@ button.mode-tab:hover {
     font-size: 55px;
 }
 
-/* =========================================
-   COMUNIDAD Y TIENDA
-========================================= */
-
 .community-section {
     padding: 85px 0 95px;
     color: #ffffff;
@@ -643,10 +609,6 @@ button.mode-tab:hover {
     font-weight: 700;
 }
 
-/* =========================================
-   SECCIÓN FINAL
-========================================= */
-
 .final-section {
     padding: 65px 0 75px;
     text-align: center;
@@ -666,10 +628,6 @@ button.mode-tab:hover {
     margin: 15px 0 28px;
     color: #c0c9e2;
 }
-
-/* =========================================
-   PIE DE PÁGINA
-========================================= */
 
 .starly-footer {
     padding: 55px 0 22px;
@@ -747,10 +705,6 @@ button.mode-tab:hover {
     color: #9daacb;
 }
 
-/* =========================================
-   RESPONSIVE — TABLETS
-========================================= */
-
 @media (max-width: 850px) {
 
     .mobile-toggle {
@@ -804,10 +758,6 @@ button.mode-tab:hover {
         grid-column: 1 / -1;
     }
 }
-
-/* =========================================
-   RESPONSIVE — MÓVILES
-========================================= */
 
 @media (max-width: 550px) {
 
@@ -909,7 +859,7 @@ button.mode-tab:hover {
         padding: 60px 0;
     }
 }
-/* ACABADO ESPACIAL */
+
 .hero-planet,
 .hero-stars {
     display: none;
@@ -940,5 +890,21 @@ button.mode-tab:hover {
 }
 
 .final-section {
-    background: radial-gradient(ellipse at 50% 0%, #29204b, #080c1c 80%);
+    background-color: #080c1c;
+    background-image: linear-gradient(180deg, #10183299, #080c1c55 45%, #080c1ccc), url("/background.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.join-section .section-heading h2,
+.final-section h2 {
+    color: #ffffff;
+    text-shadow: 0 2px 6px #080c1c;
+}
+
+.join-section .section-heading p,
+.join-section .eyebrow {
+    color: #e0e7ff;
+    text-shadow: 0 2px 6px #080c1c;
 }
