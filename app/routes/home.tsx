@@ -1,4 +1,3 @@
-
 import { useState, type MouseEvent } from "react";
 import type { Route } from "./+types/home";
 import "./home.css";
@@ -147,8 +146,8 @@ export default function Home() {
                         </a>
                         <div className="nav-actions">
                             <a href="#como-entrar" onClick={navigateSection} className="game-button blue small nav-play">Jugar</a>
-                            <a href={STORE_URL} className="game-button gold small">Tienda</a>
-                            <a href={DISCORD_URL} className="game-button purple small discord-button">Discord</a>
+                            <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="game-button gold small">Tienda</a>
+                            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="game-button purple small discord-button">Discord</a>
                         </div>
                     </nav>
                 </div>
@@ -205,6 +204,8 @@ export default function Home() {
 
                             <a
                                 href={STORE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="game-button gold"
                             >
                                 Tienda oficial
@@ -225,117 +226,6 @@ export default function Home() {
                         ↓
                     </a>
 
-                </section>
-
-                <section id="modalidades" className="modes-section">
-                    <div className="container">
-
-                        <div className="section-heading">
-                            <span className="eyebrow">ELIGE TU AVENTURA</span>
-                            <h2 className="modes-title"><img className="modes-mascot" src="/starlymc-mascota-foto1.webp" alt="" />Nuestras modalidades</h2>
-                            <p>
-                                Descubre diferentes formas de disfrutar Minecraft.
-                            </p>
-                        </div>
-
-                        <div className="mode-selector">
-                            {modes.map((item, index) => (
-                                <button
-                                    key={item.name}
-                                    className={`mode-tab ${item.theme} ${
-                                        activeMode === index ? "active" : ""
-                                    }`}
-                                    aria-pressed={activeMode === index}
-                                    onClick={() => setActiveMode(index)}
-                                >
-                                    <span className="mode-icon">
-                                        {item.icon}
-                                    </span>
-                                    <span>{item.name}</span>
-                                </button>
-                            ))}
-
-                            <div className="mode-tab upcoming">
-                                <span className="mode-icon">✦</span>
-                                <span>Próximamente</span>
-                            </div>
-                        </div>
-
-                        <article
-                            key={mode.name}
-                            className={`mode-showcase ${mode.theme}`}
-                        >
-                            <div
-                                className="mode-art"
-                                style={{
-                                    backgroundImage:
-                                        `url("${mode.image}")`,
-                                }}
-                            >
-                            </div>
-
-                            <div className="mode-details">
-                                <span className="eyebrow">
-                                    {mode.subtitle}
-                                </span>
-
-                                <h3>{mode.name}</h3>
-                                <p>{mode.description}</p>
-
-                                <div className="mode-features">
-                                    {mode.features.map((feature) => (
-                                        <span key={feature}>
-                                            <b>✓</b> {feature}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                <a
-                                    href="#como-entrar"
-                                    className="game-button blue"
-                                >
-                                    Jugar ahora
-                                </a>
-                            </div>
-                        </article>
-
-                    </div>
-                </section>
-
-                <section id="como-entrar" className="join-section">
-                    <div className="container">
-
-                        <div className="section-heading">
-                            <span className="eyebrow">
-                                TU AVENTURA EMPIEZA AQUÍ
-                            </span>
-                            <h2>Cómo entrar</h2>
-                            <p>
-                                Conéctate a StarlyMC en tres sencillos pasos.
-                            </p>
-                        </div>
-
-                        <button className={`join-address ip-card ${copied ? "is-copied" : ""}`} onClick={copyIP} aria-label={copied ? "IP copiada" : "Copiar " + SERVER_IP}>
-                            <span>{SERVER_IP}</span>
-                        </button>
-
-                        <div className="join-steps">
-                            {steps.map((step) => (
-                                <article
-                                    key={step.number}
-                                    className={`step-card ${step.number === "02" ? "step-card-mascot" : ""}`}
-                                >
-                                    <span className="step-number">
-                                        {step.number}
-                                    </span>
-                                    <h3>{step.title}</h3>
-                                    <p>{step.description}</p>
-                                    {step.number === "02" && <img className="join-mascot" src="/starlymc-mascota-foto1.webp" alt="" />}
-                                </article>
-                            ))}
-                        </div>
-
-                    </div>
                 </section>
 
                 <section className="about-section">
@@ -378,6 +268,128 @@ export default function Home() {
                     </div>
                 </section>
 
+                <section id="como-entrar" className="join-section">
+                    <div className="container">
+
+                        <div className="section-heading">
+                            <span className="eyebrow">
+                                TU AVENTURA EMPIEZA AQUÍ
+                            </span>
+                            <h2>Cómo entrar</h2>
+                            <p>
+                                Conéctate a StarlyMC en tres sencillos pasos.
+                            </p>
+                        </div>
+
+                        <button
+                            className={`join-address ip-card ${copied ? "is-copied" : ""}`}
+                            onClick={copyIP}
+                            aria-label={copied ? "IP copiada" : "Copiar " + SERVER_IP}
+                        >
+                            <span>{SERVER_IP}</span>
+                        </button>
+
+                        <div className="join-steps">
+                            {steps.map((step) => (
+                                <article
+                                    key={step.number}
+                                    className={`step-card ${step.number === "02" ? "step-card-mascot" : ""}`}
+                                >
+                                    <span className="step-number">
+                                        {step.number}
+                                    </span>
+                                    <h3>{step.title}</h3>
+                                    <p>{step.description}</p>
+                                    {step.number === "02" && (
+                                        <img
+                                            className="join-mascot"
+                                            src="/starlymc-mascota-foto1.webp"
+                                            alt=""
+                                        />
+                                    )}
+                                </article>
+                            ))}
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="modalidades" className="modes-section">
+                    <div className="container">
+
+                        <div className="section-heading">
+                            <span className="eyebrow">ELIGE TU AVENTURA</span>
+                            <h2 className="modes-title">
+                                <img className="modes-mascot" src="/starlymc-mascota-foto1.webp" alt="" />
+                                Nuestras modalidades
+                            </h2>
+                            <p>
+                                Descubre diferentes formas de disfrutar Minecraft.
+                            </p>
+                        </div>
+
+                        <div className="mode-selector">
+                            {modes.map((item, index) => (
+                                <button
+                                    key={item.name}
+                                    className={`mode-tab ${item.theme} ${
+                                        activeMode === index ? "active" : ""
+                                    }`}
+                                    aria-pressed={activeMode === index}
+                                    onClick={() => setActiveMode(index)}
+                                >
+                                    <span className="mode-icon">
+                                        {item.icon}
+                                    </span>
+                                    <span>{item.name}</span>
+                                </button>
+                            ))}
+
+                            <div className="mode-tab upcoming">
+                                <span className="mode-icon">✦</span>
+                                <span>Próximamente</span>
+                            </div>
+                        </div>
+
+                        <article
+                            key={mode.name}
+                            className={`mode-showcase ${mode.theme}`}
+                        >
+                            <div
+                                className="mode-art"
+                                style={{
+                                    backgroundImage: `url("${mode.image}")`,
+                                }}
+                            />
+
+                            <div className="mode-details">
+                                <span className="eyebrow">
+                                    {mode.subtitle}
+                                </span>
+
+                                <h3>{mode.name}</h3>
+                                <p>{mode.description}</p>
+
+                                <div className="mode-features">
+                                    {mode.features.map((feature) => (
+                                        <span key={feature}>
+                                            <b>✓</b> {feature}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <a
+                                    href="#como-entrar"
+                                    className="game-button blue"
+                                >
+                                    Jugar ahora
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
                 <section id="comunidad" className="community-section">
                     <div className="container">
 
@@ -394,18 +406,30 @@ export default function Home() {
                         <div className="community-grid">
 
                             <article className="community-card discord-card">
-                                <svg className="community-icon discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.249.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.014.043.031.056a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.075.075 0 0 0-.041-.104 13.1 13.1 0 0 1-1.872-.892.075.075 0 0 1-.008-.125c.126-.094.252-.192.372-.291a.072.072 0 0 1 .075-.01c3.928 1.793 8.18 1.793 12.061 0a.072.072 0 0 1 .076.009c.12.099.246.198.373.292a.075.075 0 0 1-.006.125 12.3 12.3 0 0 1-1.873.891.075.075 0 0 0-.04.105c.36.698.772 1.363 1.225 1.993a.075.075 0 0 0 .084.028 19.84 19.84 0 0 0 6.003-3.03.075.075 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.06.06 0 0 0-.028-.027ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z" /></svg>
+                                <svg className="community-icon discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.249.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.014.043.031.056a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.075.075 0 0 0-.041-.104 13.1 13.1 0 0 1-1.872-.892.075.075 0 0 1-.008-.125c.126-.094.252-.192.372-.291a.072.072 0 0 1 .075-.01c3.928 1.793 8.18 1.793 12.061 0a.072.072 0 0 1 .076.009c.12.099.246.198.373.292a.075.075 0 0 1-.006.125 12.3 12.3 0 0 1-1.873.891.075.075 0 0 0-.04.105c.36.698.772 1.363 1.225 1.993a.075.075 0 0 0 .084.028 19.84 19.84 0 0 0 6.003-3.03.075.075 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.06.06 0 0 0-.028-.027ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z" />
+                                </svg>
                                 <h3>Discord</h3>
                                 <p>
                                     Conoce a otros jugadores, descubre
                                     novedades y comparte tus aventuras
                                     con nuestra comunidad.
                                 </p>
-                                <a href={DISCORD_URL} className="game-button purple discord-button">Discord</a>
+                                <a
+                                    href={DISCORD_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="game-button purple discord-button"
+                                >
+                                    Discord
+                                </a>
                             </article>
 
                             <article className="community-card store-card">
-                                <svg className="community-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+                                <svg className="community-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="M5 7h14l2 14H3L5 7Z"/>
+                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                                </svg>
                                 <h3>Tienda oficial</h3>
                                 <p>
                                     Descubre nuestros rangos y productos
@@ -413,6 +437,8 @@ export default function Home() {
                                 </p>
                                 <a
                                     href={STORE_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="game-button gold"
                                 >
                                     Visitar tienda
@@ -425,7 +451,11 @@ export default function Home() {
 
                 <section className="final-section">
                     <div className="container">
-                        <img className="final-mascot" src="/starlymc-mascota-foto1.webp" alt="Mascota de StarlyMC" />
+                        <img
+                            className="final-mascot"
+                            src="/starlymc-mascota-foto1.webp"
+                            alt="Mascota de StarlyMC"
+                        />
                         <h2>Tu historia empieza aquí</h2>
                         <p>¿Estás preparado para tu próxima aventura?</p>
                         <button
@@ -459,8 +489,10 @@ export default function Home() {
 
                         <div className="footer-column">
                             <h3>StarlyMC</h3>
-                            <a href={STORE_URL}>Tienda oficial</a>
-                            <a href="https://starlymc.net/directrices">
+                            <a href={STORE_URL} target="_blank" rel="noopener noreferrer">
+                                Tienda oficial
+                            </a>
+                            <a href="https://starlymc.net/directrices" target="_blank" rel="noopener noreferrer">
                                 Directrices
                             </a>
                         </div>
