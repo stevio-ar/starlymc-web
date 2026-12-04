@@ -21,7 +21,7 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background: #14264b;
+    background: #101832;
     color: var(--starly-text-light);
     border-bottom: 3px solid var(--starly-border-dark);
     box-shadow: 0 5px 20px #00000018;
@@ -55,7 +55,7 @@
 .nav-links > a:not(.game-button) {
     font-size: 14px;
     font-weight: 700;
-    color: #dce8ff;
+    color: #f1f5ff;
     transition: color var(--starly-transition);
 }
 
@@ -84,18 +84,13 @@
     justify-content: center;
     isolation: isolate;
     color: #ffffff;
-    background:
-        radial-gradient(
-            ellipse at 50% 55%,
-            #344f9e 0%,
-            transparent 58%
-        ),
-        linear-gradient(
-            155deg,
-            #101b3d 0%,
-            #24366e 55%,
-            #493b8b 100%
-        );
+    background-color: var(--starly-background);
+    background-image:
+        linear-gradient(180deg, #080c1c55 0%, #080c1c44 40%, #080c1cbb 78%, #101832 100%),
+        url("/images/background.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-content {
@@ -126,13 +121,13 @@
 
 .starly-hero h1 {
     color: #ffffff;
-    text-shadow: 0 4px 0 #15254e;
+    text-shadow: 0 4px 0 #080c1c;
 }
 
 .starly-hero p {
     max-width: 550px;
     margin-top: 16px;
-    color: #d5e0ff;
+    color: #e0e7ff;
     font-size: 17px;
 }
 
@@ -156,7 +151,7 @@
 
 .hero-stars span {
     position: absolute;
-    background: #d9e8ff;
+    background: #c4b5fd;
     clip-path: polygon(
         50% 0%,
         62% 38%,
@@ -207,16 +202,16 @@
     gap: 16px;
     margin-top: 32px;
     padding: 15px 20px;
-    border: 2px solid #718cc355;
+    border: 2px solid #a78bfa55;
     border-radius: var(--starly-radius-lg);
-    background: #122347b3;
+    background: #101832d9;
     color: #ffffff;
     text-align: left;
     transition: background var(--starly-transition);
 }
 
 .server-address:hover {
-    background: #122347;
+    background: #1c2548;
 }
 
 .server-indicator {
@@ -224,8 +219,8 @@
     height: 11px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #79b6ff;
-    box-shadow: 0 0 0 5px #79b6ff22;
+    background: #a78bfa;
+    box-shadow: 0 0 0 5px #a78bfa22;
 }
 
 .server-info {
@@ -234,7 +229,7 @@
 }
 
 .server-info small {
-    color: #b7c8e8;
+    color: #c0c9e2;
     font-size: 11px;
 }
 
@@ -247,7 +242,7 @@
     border-left: 1px solid #ffffff26;
     font-size: 12px;
     font-weight: 700;
-    color: #bcd5ff;
+    color: #c4b5fd;
 }
 
 .hero-scroll {
@@ -267,12 +262,12 @@
 .modes-section {
     padding: 85px 0 95px;
     color: #ffffff;
-    background: #3676d5;
-    border-top: 6px solid var(--starly-blue-light);
+    background: #101832;
+    border-top: 1px solid var(--starly-border);
 }
 
 .modes-section .eyebrow {
-    color: #c4deff;
+    color: #a78bfa;
 }
 
 .mode-selector {
@@ -294,8 +289,8 @@
     padding: 20px 12px;
     border: 3px solid transparent;
     border-radius: var(--starly-radius-lg);
-    background: #255cae;
-    box-shadow: 0 5px 0 #1d4b90;
+    background: #1c2548;
+    box-shadow: 0 5px 0 #080c1c;
     color: #ffffff;
     font-family: var(--starly-heading);
     font-size: 19px;
@@ -335,11 +330,11 @@ button.mode-tab:hover {
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     min-height: 365px;
-    border: 4px solid #ffffff;
+    border: 2px solid #35446d;
     border-radius: var(--starly-radius-xl);
     background: var(--starly-surface);
     color: var(--starly-text);
-    box-shadow: 0 8px 0 #245ba8;
+    box-shadow: 0 8px 0 #080c1c;
     animation: starly-appear 300ms ease;
 }
 
@@ -351,13 +346,13 @@ button.mode-tab:hover {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background-color: #548d65;
+    background-color: #243b35;
     background-position: center;
     background-size: cover;
 }
 
 .skyblock .mode-art {
-    background-color: #7599d7;
+    background-color: #282650;
 }
 
 .mode-art::before {
@@ -366,7 +361,7 @@ button.mode-tab:hover {
     inset: 0;
     background: linear-gradient(
         transparent 20%,
-        #101d4070 100%
+        #080c1c99 100%
     );
 }
 
@@ -414,7 +409,7 @@ button.mode-tab:hover {
 }
 
 .mode-features b {
-    color: var(--starly-success);
+    color: #6ee7b7;
     margin-right: 4px;
 }
 
@@ -557,7 +552,7 @@ button.mode-tab:hover {
     position: absolute;
     width: 85%;
     height: 65%;
-    border: 3px solid #d7e6ff;
+    border: 3px solid #4338ca66;
     border-radius: 50%;
     pointer-events: none;
 }
@@ -568,7 +563,7 @@ button.mode-tab:hover {
 
 .orbit-two {
     transform: rotate(25deg);
-    border-color: #e7dcff;
+    border-color: #a78bfa66;
 }
 
 .orbit-star {
@@ -586,12 +581,12 @@ button.mode-tab:hover {
 .community-section {
     padding: 85px 0 95px;
     color: #ffffff;
-    background: #6951bd;
-    border-top: 6px solid #8b73dc;
+    background: #21183e;
+    border-top: 1px solid #4c1d95;
 }
 
 .community-section .eyebrow {
-    color: #ddd0ff;
+    color: #c4b5fd;
 }
 
 .community-grid {
@@ -624,7 +619,7 @@ button.mode-tab:hover {
 }
 
 .community-card h3 {
-    color: var(--starly-purple-dark);
+    color: var(--starly-heading-color);
     font-size: 28px;
     margin-bottom: 15px;
 }
@@ -643,7 +638,7 @@ button.mode-tab:hover {
     padding: 12px 16px;
     border-radius: var(--starly-radius);
     background: var(--starly-surface-purple);
-    color: var(--starly-purple-dark);
+    color: var(--starly-heading-color);
     font-size: 13px;
     font-weight: 700;
 }
@@ -656,7 +651,7 @@ button.mode-tab:hover {
     padding: 65px 0 75px;
     text-align: center;
     color: #ffffff;
-    background: #294d9b;
+    background: #141e3b;
 }
 
 .final-star {
@@ -669,7 +664,7 @@ button.mode-tab:hover {
 
 .final-section p {
     margin: 15px 0 28px;
-    color: #d4e4ff;
+    color: #c0c9e2;
 }
 
 /* =========================================
@@ -678,7 +673,7 @@ button.mode-tab:hover {
 
 .starly-footer {
     padding: 55px 0 22px;
-    color: #a7b9d7;
+    color: #c0c9e2;
     background: var(--starly-navy);
 }
 
@@ -702,17 +697,17 @@ button.mode-tab:hover {
 
 .footer-ip {
     padding: 8px 13px;
-    background: #20345b;
+    background: #1c2548;
     border: 0;
     border-radius: var(--starly-radius-sm);
-    color: #d5e6ff;
+    color: #f1f5ff;
     font-size: 13px;
     font-weight: 700;
     transition: background var(--starly-transition);
 }
 
 .footer-ip:hover {
-    background: #304b7d;
+    background: #4338ca;
 }
 
 .footer-column {
@@ -749,7 +744,7 @@ button.mode-tab:hover {
 .footer-bottom p {
     max-width: 570px;
     text-align: right;
-    color: #8396b8;
+    color: #9daacb;
 }
 
 /* =========================================
@@ -772,7 +767,7 @@ button.mode-tab:hover {
         align-items: stretch;
         padding: 25px;
         gap: 20px;
-        background: #14264b;
+        background: #101832;
         border-bottom: 3px solid var(--starly-border-dark);
     }
 
@@ -913,4 +908,37 @@ button.mode-tab:hover {
     .community-section {
         padding: 60px 0;
     }
+}
+/* ACABADO ESPACIAL */
+.hero-planet,
+.hero-stars {
+    display: none;
+}
+
+.starly-header {
+    background: #101832f2;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 24px #00000055;
+}
+
+.hero-logo {
+    filter: drop-shadow(0 12px 24px #080c1cbb);
+}
+
+.mode-tab.active {
+    background: linear-gradient(145deg, #1c2548, #29204b);
+    border-color: var(--starly-blue-light);
+    box-shadow: 0 5px 0 #292080, 0 0 22px #7c3aed33;
+}
+
+.step-number {
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+}
+
+.community-section {
+    background: linear-gradient(145deg, #101832, #21183e);
+}
+
+.final-section {
+    background: radial-gradient(ellipse at 50% 0%, #29204b, #080c1c 80%);
 }
