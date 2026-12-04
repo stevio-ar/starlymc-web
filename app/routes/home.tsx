@@ -15,7 +15,7 @@ export function meta({}: Route.MetaArgs) {
 
 const SERVER_IP = "play.starlymc.net";
 const STORE_URL = "https://buy.starlymc.net";
-const LOGO = "/starlymc-logo.png";
+const LOGO = "/starlymc-logo.webp";
 
 const modes = [
     {
