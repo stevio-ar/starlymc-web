@@ -135,11 +135,11 @@ export default function Home() {
                         <a href="#inicio" onClick={navigateSection}>
                             Inicio
                         </a>
-                        <a href="#modalidades" onClick={navigateSection}>
-                            Modalidades
-                        </a>
                         <a href="#como-entrar" onClick={navigateSection}>
                             Cómo entrar
+                        </a>
+                        <a href="#modalidades" onClick={navigateSection}>
+                            Modalidades
                         </a>
                         <a href="#comunidad" onClick={navigateSection}>
                             Comunidad
